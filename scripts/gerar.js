@@ -11,10 +11,10 @@ const gravar = (nome, svg) => fs.writeFileSync(path.join(saida, nome), svg.trim(
 // O README não aceita margens, então o espaço entre as peças (8 embaixo, `esq` à esquerda) vai na imagem.
 const abrir = (w, h, titulo, css, esq = 0) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${-esq} 0 ${w + esq} ${h + 8}" width="${w + esq}" height="${h + 8}" role="img" aria-label="${esc(titulo)}"><style>text{font-family:${FONTE.replace(/"/g, "'")};fill:#fff}${css}</style>`;
 
-// Tecnologias: [arquivo, nome, cor, ícone ou null]
+// Tecnologias: [arquivo, nome, cor, ícone]
 const TECNOLOGIAS = [
   ['kubernetes', 'Kubernetes', '#326ce5', 'kubernetes'],
-  ['aws', 'AWS', '#ff9900', null],
+  ['amazonaws', 'AWS', '#232f3e', 'https://cdn.jsdelivr.net/npm/simple-icons@9/icons/amazonaws.svg'],
   ['terraform', 'Terraform', '#7b42bc', 'terraform'],
   ['argocd', 'Argo CD', '#d4501f', 'argo'],
   ['rancher', 'Rancher', '#0075a8', 'rancher'],
@@ -24,19 +24,18 @@ const TECNOLOGIAS = [
   ['prometheus', 'Prometheus', '#c8421e', 'prometheus'],
   ['datadog', 'Datadog', '#632ca6', 'datadog'],
   ['dynatrace', 'Dynatrace', '#1284e0', 'dynatrace'],
-  ['azure', 'Azure', '#0078d4', null],
+  ['microsoftazure', 'Azure', '#0078d4', 'https://cdn.jsdelivr.net/npm/simple-icons@9/icons/microsoftazure.svg'],
   ['linux', 'Linux', '#3c4350', 'linux'],
   ['python', 'Python', '#3776ab', 'python'],
 ];
 
 async function tecnologia([arquivo, nome, cor, icone], n) {
-  let desenho = `<text x="52" y="53" text-anchor="middle" font-size="${nome.length > 3 ? 18 : 21}" font-weight="700" style="fill:${arquivo === 'aws' ? '#1c1200' : '#fff'}">${nome}</text>`;
-  if (icone) {
-    const r = await fetch(`${ICONES}/${icone}.svg`);
-    if (!r.ok) throw new Error(`ícone ${icone}: HTTP ${r.status}`);
-    const d = (await r.text()).match(/<path d="([^"]+)"/)[1];
-    desenho = `<path transform="translate(32 25) scale(1.667)" fill="#fff" d="${d}"/>`;
-  }
+  const d = await baixar(icone.startsWith('https') ? icone : `${ICONES}/${icone}.svg`);
+  const forma = (cor, extra = '') => `<path transform="translate(32 25) scale(1.667)" fill="${cor}" ${extra} d="${d}"/>`;
+  // AWS: letras brancas e sorriso laranja, recortados em duas alturas.
+  const desenho = nome === 'AWS'
+    ? `<clipPath id="a"><path d="M0 0h24v14.4H0z"/></clipPath><clipPath id="b"><path d="M0 14.4h24V24H0z"/></clipPath>${forma('#fff', 'clip-path="url(#a)"')}${forma('#ff9900', 'clip-path="url(#b)"')}`
+    : forma('#fff');
   const css = `@media(prefers-reduced-motion:no-preference){.f{animation:f 4s ease-in-out ${(n * 0.25).toFixed(2)}s infinite}@keyframes f{0%,60%,100%{transform:none}30%{transform:translateY(-5px)}}}`;
   gravar(`tec-${arquivo}.svg`, `${abrir(104, 116, nome, css)}<rect width="104" height="116" rx="16" fill="#0b1f56"/><g class="f"><rect x="22" y="15" width="60" height="60" rx="15" fill="${cor}"/>${desenho}</g><text x="52" y="100" text-anchor="middle" font-size="14" font-weight="600">${nome}</text></svg>`);
 }

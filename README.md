@@ -28,7 +28,7 @@ Construo e mantenho plataformas em nuvem que precisam ficar de pé: Kubernetes, 
 
 <p align="center">
 <a href="https://kubernetes.io"><img src="assets/tec-kubernetes.svg" width="104" alt="Kubernetes"></a>
-<a href="https://aws.amazon.com"><img src="assets/tec-aws.svg" width="104" alt="AWS"></a>
+<a href="https://aws.amazon.com"><img src="assets/tec-amazonaws.svg" width="104" alt="AWS"></a>
 <a href="https://developer.hashicorp.com/terraform"><img src="assets/tec-terraform.svg" width="104" alt="Terraform"></a>
 <a href="https://argo-cd.readthedocs.io"><img src="assets/tec-argocd.svg" width="104" alt="Argo CD"></a>
 <a href="https://www.rancher.com"><img src="assets/tec-rancher.svg" width="104" alt="Rancher"></a>
@@ -38,7 +38,7 @@ Construo e mantenho plataformas em nuvem que precisam ficar de pé: Kubernetes, 
 <a href="https://prometheus.io"><img src="assets/tec-prometheus.svg" width="104" alt="Prometheus"></a>
 <a href="https://www.datadoghq.com"><img src="assets/tec-datadog.svg" width="104" alt="Datadog"></a>
 <a href="https://www.dynatrace.com"><img src="assets/tec-dynatrace.svg" width="104" alt="Dynatrace"></a>
-<a href="https://azure.microsoft.com"><img src="assets/tec-azure.svg" width="104" alt="Azure"></a>
+<a href="https://azure.microsoft.com"><img src="assets/tec-microsoftazure.svg" width="104" alt="Azure"></a>
 <a href="https://www.kernel.org"><img src="assets/tec-linux.svg" width="104" alt="Linux"></a>
 <a href="https://www.python.org"><img src="assets/tec-python.svg" width="104" alt="Python"></a>
 </p>
