@@ -72,20 +72,45 @@ function projeto([nome, l1, l2, etiquetas]) {
   gravar(`proj-${nome}.svg`, `${abrir(410, 184, `${nome}: ${l1} ${l2}`, css)}<rect width="410" height="184" rx="16" fill="#0b1f56"/><text x="26" y="50" font-size="25" font-weight="700">${nome}</text><path class="s" d="M352 42h26m-10-10 10 10-10 10" fill="none" stroke="#ff9900" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g font-size="16.5"><text x="26" y="84" style="fill:#c9d8ff">${l1}</text><text x="26" y="107" style="fill:#c9d8ff">${l2}</text></g>${chips}</svg>`);
 }
 
-// Certificações: [arquivo, emissor, cor, cor do texto, título, detalhe]
-const CERTIFICACOES = [
-  ['azure', 'Azure', '#0078d4', '#fff', 'Azure Fundamentals', 'Microsoft Certified, AZ-900'],
-  ['aws-wa', 'AWS', '#ff9900', '#1c1200', 'Well-Architected Proficient', 'Amazon Web Services'],
-  ['aws-sales', 'AWS', '#ff9900', '#1c1200', 'Partner: Sales Accredited', 'Amazon Web Services'],
-  ['dynatrace', 'Dynatrace', '#632ca6', '#fff', 'Dynatrace Essentials', 'Dynatrace'],
-  ['udemy', 'Udemy', '#8a2be2', '#fff', 'Docker, Kubernetes e Rancher', 'Curso DevOps Ninja'],
-  ['fiap', 'FIAP', '#c4124e', '#fff', 'Docker e Kubernetes', 'Curso com Prometheus e Grafana'],
-];
+// Logos dos emissores, desenhados num selo branco com centro em (54, 48).
+// O da FIAP vem do site da instituição; os demais, do Simple Icons. As marcas pertencem às empresas.
+const baixar = async (url) => {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
+  return (await r.text()).match(/<path d="([^"]+)"/)[1];
+};
+const icone24 = (d, cor, lado, extra = '') => `<path transform="translate(${54 - lado / 2} ${48 - lado / 2}) scale(${lado / 24})" fill="${cor}" ${extra} d="${d}"/>`;
+const FIAP = ['M22.3533 16.5117H9.21875V19.9323H22.3533V16.5117Z', 'M0 35.3198H3.55347V3.67063H29.1418V0.25H0V35.3198Z', 'M38.9363 0.25H35.3828V35.3198H38.9363V0.25Z', 'M112.622 0.128906H92.4141V35.1987H95.9675V3.54954H112.44C118.401 3.54954 121.954 6.4222 121.954 11.2044V11.3041C121.954 15.9701 118.019 19.1084 112.141 19.1084H103.805V22.5291H111.991C118.716 22.5291 125.491 19.0088 125.491 11.1546V11.055C125.491 4.11411 120.792 0.128906 112.606 0.128906', 'M67.5363 0.265686L67.3703 0H64.3814L43.7081 34.5052L43.2266 35.3189H47.0457L65.8426 4.36713L75.3407 19.9758L75.4901 20.2083H79.5417L67.5363 0.265686Z', 'M82.6913 25.4023H78.6562L84.7005 35.3155H88.6691L82.8407 25.668L82.6913 25.4023Z'].join('');
 
-function certificacao([arquivo, emissor, cor, texto, titulo, detalhe]) {
-  gravar(`cert-${arquivo}.svg`, `${abrir(410, 96, `${titulo}, ${detalhe}: ver certificado`, '')}<rect width="410" height="96" rx="16" fill="#0b1f56"/><rect x="16" y="16" width="76" height="64" rx="12" fill="${cor}"/><text x="54" y="${emissor.length > 6 ? 52 : 54}" text-anchor="middle" font-size="${emissor.length > 6 ? 13.5 : 18}" font-weight="700" style="fill:${texto}">${emissor}</text><text x="108" y="34" font-size="17" font-weight="700">${titulo}</text><text x="108" y="55" font-size="14" style="fill:#c9d8ff">${detalhe}</text><text x="108" y="78" font-size="14" font-weight="600" style="fill:#ffb340">Ver certificado ↗</text></svg>`);
+async function logos() {
+  const [aws, dynatrace, udemy] = await Promise.all([
+    baixar('https://cdn.jsdelivr.net/npm/simple-icons@9/icons/amazonaws.svg'),
+    baixar(`${ICONES}/dynatrace.svg`),
+    baixar(`${ICONES}/udemy.svg`),
+  ]);
+  return {
+    microsoft: '<path fill="#f25022" d="M35 29h18v18H35z"/><path fill="#7fba00" d="M55 29h18v18H55z"/><path fill="#00a4ef" d="M35 49h18v18H35z"/><path fill="#ffb900" d="M55 49h18v18H55z"/>',
+    // Letras escuras e sorriso laranja: o mesmo desenho, recortado em duas alturas.
+    aws: `<clipPath id="a"><path d="M0 0h24v14.4H0z"/></clipPath><clipPath id="b"><path d="M0 14.4h24V24H0z"/></clipPath>${icone24(aws, '#232f3e', 54, 'clip-path="url(#a)"')}${icone24(aws, '#ff9900', 54, 'clip-path="url(#b)"')}`,
+    dynatrace: icone24(dynatrace, '#1496ff', 42),
+    udemy: icone24(udemy, '#a435f0', 42),
+    fiap: `<path transform="translate(23 39.2) scale(.494)" fill="#ed145b" d="${FIAP}"/>`,
+  };
 }
 
+// Certificações: [arquivo, emissor, título, detalhe]
+const CERTIFICACOES = [
+  ['azure', 'microsoft', 'Azure Fundamentals', 'Microsoft Certified, AZ-900'],
+  ['aws-wa', 'aws', 'Well-Architected Proficient', 'Amazon Web Services'],
+  ['aws-sales', 'aws', 'Partner: Sales Accredited', 'Amazon Web Services'],
+  ['dynatrace', 'dynatrace', 'Dynatrace Essentials', 'Dynatrace'],
+  ['udemy', 'udemy', 'Docker, Kubernetes e Rancher', 'Udemy, curso DevOps Ninja'],
+  ['fiap', 'fiap', 'Docker e Kubernetes', 'FIAP, com Prometheus e Grafana'],
+];
+
+function certificacao([arquivo, emissor, titulo, detalhe], logo) {
+  gravar(`cert-${arquivo}.svg`, `${abrir(410, 96, `${titulo}, ${detalhe}: ver certificado`, '')}<rect width="410" height="96" rx="16" fill="#0b1f56"/><rect x="16" y="16" width="76" height="64" rx="12" fill="#fff"/>${logo[emissor]}<text x="108" y="34" font-size="17" font-weight="700">${titulo}</text><text x="108" y="55" font-size="14" style="fill:#c9d8ff">${detalhe}</text><text x="108" y="78" font-size="14" font-weight="600" style="fill:#ffb340">Ver certificado ↗</text></svg>`);
+}
 function terminal() {
   const linhas = [
     ['$ ', 'kubectl describe engineer bruce'],
@@ -105,5 +130,4 @@ function terminal() {
 terminal();
 NUMEROS.forEach(numero);
 PROJETOS.forEach(projeto);
-CERTIFICACOES.forEach(certificacao);
-Promise.all(TECNOLOGIAS.map(tecnologia)).then(() => console.log('Imagens geradas em assets/'));
+Promise.all([...TECNOLOGIAS.map(tecnologia), logos().then((l) => CERTIFICACOES.forEach((c) => certificacao(c, l)))]).then(() => console.log('Imagens geradas em assets/'));
