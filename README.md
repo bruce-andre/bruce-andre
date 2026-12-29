@@ -9,7 +9,6 @@ Construo e mantenho plataformas em nuvem que precisam ficar de pé: Kubernetes, 
 - ☁️ Cloud Engineer na **BRLink**, empresa Ingram Micro
 - 🔁 GitOps é o meu jeito preferido de fazer deploy
 - 🔭 Observabilidade antes do incidente, não depois
-- 🛠️ Construindo o [gastos-k8s](https://github.com/bruce-andre/gastos-k8s) em código aberto
 
 [![LinkedIn](https://img.shields.io/badge/Vamos_conversar-LinkedIn-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/bruce-missias/)
 
@@ -43,10 +42,9 @@ Construo e mantenho plataformas em nuvem que precisam ficar de pé: Kubernetes, 
 <a href="https://www.python.org"><img src="assets/tec-python.svg" width="104" alt="Python"></a>
 </p>
 
-## 📌 Projetos
+## 📌 Projeto
 
 <p align="center">
-<a href="https://github.com/bruce-andre/gastos-k8s"><img src="assets/proj-gastos-k8s.svg" width="410" alt="gastos-k8s: controle de gastos em Kubernetes, open source e com custo zero"></a>
 <a href="https://github.com/bruce-andre/lab-devops"><img src="assets/proj-lab-devops.svg" width="410" alt="lab-devops: laboratório de Kubernetes, do primeiro pod à observabilidade"></a>
 </p>
 

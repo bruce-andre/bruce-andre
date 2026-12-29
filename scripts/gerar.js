@@ -55,7 +55,6 @@ function numero([arquivo, valor, titulo, detalhe], n) {
 
 // Projetos: [repositório, linha 1, linha 2, etiquetas]
 const PROJETOS = [
-  ['gastos-k8s', 'Controle de gastos em Kubernetes,', 'open source e com custo zero.', ['K3s', 'Argo CD', 'FastAPI']],
   ['lab-devops', 'Laboratório de Kubernetes, do primeiro', 'pod à observabilidade.', ['Ingress', 'HPA', 'Rollout']],
 ];
 
