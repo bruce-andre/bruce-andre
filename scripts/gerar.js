@@ -109,7 +109,7 @@ const CERTIFICACOES = [
 ];
 
 function certificacao([arquivo, emissor, titulo, detalhe], logo) {
-  gravar(`cert-${arquivo}.svg`, `${abrir(410, 96, `${titulo}, ${detalhe}: ver certificado`, '')}<rect width="410" height="96" rx="16" fill="#0b1f56"/><rect x="16" y="16" width="76" height="64" rx="12" fill="#fff"/>${logo[emissor]}<text x="108" y="34" font-size="17" font-weight="700">${titulo}</text><text x="108" y="55" font-size="14" style="fill:#c9d8ff">${detalhe}</text><text x="108" y="78" font-size="14" font-weight="600" style="fill:#ffb340">Ver certificado ↗</text></svg>`);
+  gravar(`certificado-${arquivo}.svg`, `${abrir(410, 96, `${titulo}, ${detalhe}: ver certificado`, '')}<rect width="410" height="96" rx="16" fill="#0b1f56"/><rect x="16" y="16" width="76" height="64" rx="12" fill="#fff"/>${logo[emissor]}<text x="108" y="34" font-size="17" font-weight="700">${titulo}</text><text x="108" y="55" font-size="14" style="fill:#c9d8ff">${detalhe}</text><text x="108" y="78" font-size="14" font-weight="600" style="fill:#ffb340">Ver certificado ↗</text></svg>`);
 }
 function terminal() {
   const linhas = [

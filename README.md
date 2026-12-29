@@ -53,10 +53,10 @@ Construo e mantenho plataformas em nuvem que precisam ficar de pé: Kubernetes, 
 ## 🏅 Certificações e cursos
 
 <p align="center">
-<a href="https://learn.microsoft.com/api/credentials/share/pt-br/BruceMissias/63E5B6A0E736663A"><img src="assets/cert-azure.svg" width="410" alt="Microsoft Certified: Azure Fundamentals (AZ-900), ver certificado"></a>
-<a href="https://www.credly.com/badges/3af7df12-a628-407d-ab14-78535b102d0a/public_url"><img src="assets/cert-aws-wa.svg" width="410" alt="AWS Well-Architected Proficient, ver certificado"></a>
-<a href="https://www.credly.com/badges/d35568b1-4fd8-4ac1-9ad7-d20364a75c08/public_url"><img src="assets/cert-aws-sales.svg" width="410" alt="AWS Partner: Sales Accredited, ver certificado"></a>
-<a href="https://www.credly.com/badges/fc75417f-99bf-44b8-ae24-443d74956fcf/public_url"><img src="assets/cert-dynatrace.svg" width="410" alt="Dynatrace Essentials, ver certificado"></a>
-<a href="https://www.udemy.com/certificate/UC-eb6aaacb-a876-45a3-b9e2-c431740ef5cd/"><img src="assets/cert-udemy.svg" width="410" alt="DevOps Ninja: Docker, Kubernetes e Rancher, ver certificado"></a>
-<a href="https://www2.fiap.com.br/inscricaoworkshopdobem/ImagemCertificado/1490CD8C-3E72-4C29-87CF-A801A9C90A97"><img src="assets/cert-fiap.svg" width="410" alt="FIAP: The World of Docker e Kubernetes, ver certificado"></a>
+<a href="https://learn.microsoft.com/api/credentials/share/pt-br/BruceMissias/63E5B6A0E736663A"><img src="assets/certificado-azure.svg" width="410" alt="Microsoft Certified: Azure Fundamentals (AZ-900), ver certificado"></a>
+<a href="https://www.credly.com/badges/3af7df12-a628-407d-ab14-78535b102d0a/public_url"><img src="assets/certificado-aws-wa.svg" width="410" alt="AWS Well-Architected Proficient, ver certificado"></a>
+<a href="https://www.credly.com/badges/d35568b1-4fd8-4ac1-9ad7-d20364a75c08/public_url"><img src="assets/certificado-aws-sales.svg" width="410" alt="AWS Partner: Sales Accredited, ver certificado"></a>
+<a href="https://www.credly.com/badges/fc75417f-99bf-44b8-ae24-443d74956fcf/public_url"><img src="assets/certificado-dynatrace.svg" width="410" alt="Dynatrace Essentials, ver certificado"></a>
+<a href="https://www.udemy.com/certificate/UC-eb6aaacb-a876-45a3-b9e2-c431740ef5cd/"><img src="assets/certificado-udemy.svg" width="410" alt="DevOps Ninja: Docker, Kubernetes e Rancher, ver certificado"></a>
+<a href="https://www2.fiap.com.br/inscricaoworkshopdobem/ImagemCertificado/1490CD8C-3E72-4C29-87CF-A801A9C90A97"><img src="assets/certificado-fiap.svg" width="410" alt="FIAP: The World of Docker e Kubernetes, ver certificado"></a>
 </p>
